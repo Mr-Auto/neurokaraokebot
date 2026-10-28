@@ -300,6 +300,7 @@ class SetlistsView(SongLookupView):
     ITEMS_PER_PAGE = 7
 
     def __init__(self, data: list, owner_id: int):
+        self.owner_id = owner_id
         super().__init__(data, True, owner_id)
 
     def process_item(self, idx: int) -> ui.Item | list[ui.Item]:
