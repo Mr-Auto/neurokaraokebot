@@ -105,7 +105,7 @@ Sync generally needs to be done once per bot. You may need to run it again after
 | Command | Params | Description |
 |---|---|---|
 | `!mode` | `"stream", "download"` | Change audio handling mode. `stream` - will download music in packets aka streaming it (less RAM demanding). `download` - downloads the whole file and stores it in RAM (less CPU-intensive). Use without param to see current mode |
-| `!status` || Display list of all servers the bot is connected to with it's status in that server |
+| `!status` || Display some stats about how many servers the bot is in, in how many it plays currently etc. |
 | `!emotes` | `group name` | Debug command to display emotes set up in `emotes.json` |
 | `!exit` || Terminate bot process |
 | `!restart` || Start new process of this bot then close the current one |

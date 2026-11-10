@@ -462,9 +462,10 @@ class MusicPlayer:
         self.cover_filters = CoverArtistFlag.NoFilter
         self.christmas_filter = False
         self.refill_task: asyncio.Future = None
+        self.refill_session = requests.Session()
+
         self.cache.extend(Song(item) for item in data)
         self.current_song: Song | Radio = self.cache.popleft()
-        self.refill_session = requests.Session()
         self.current_song.download(self.refill_session)
 
     def request_queue_duration(self) -> int | None:

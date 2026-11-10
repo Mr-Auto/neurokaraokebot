@@ -19,8 +19,8 @@ log = logging.getLogger()
 class OwnerCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
-        self.setlist_check.start()
         self.setlist_data = None
+        self.setlist_check.start()
 
     def cog_unload(self):
         self.setlist_check.cancel()
@@ -135,9 +135,7 @@ class OwnerCog(commands.Cog):
                 pass
         stats.save(True)
         await asyncio.sleep(1)
-        creationflags = 0
-        if sys.platform == "win32":
-            creationflags = subprocess.CREATE_NEW_CONSOLE
+        creationflags = subprocess.CREATE_NEW_CONSOLE if sys.platform == "win32" else 0
         subprocess.Popen([sys.executable] + sys.argv, creationflags=creationflags)
         await asyncio.sleep(1)
         await self.bot.close()
@@ -211,14 +209,31 @@ class OwnerCog(commands.Cog):
     async def status(self, ctx: commands.Context):
         """Check bot status"""
         music_players = ctx.bot.get_cog("MusicCog").music_players
-        message = "Status:\n"
+        servers = len(self.bot.guilds)
+        in_vc = 0
+        issues = 0
+        playing = 0
         for guild in self.bot.guilds:
             vc = guild.voice_client
             mp = music_players.get(guild.id)
-            message += f"**{guild.name}** - MusicPlayer:`{mp is not None}` Connected to voice:`{vc is not None}`"
-            if mp:
-                message += f" Playback paused:`{mp.is_paused()}`"
-            message += "\n"
+            if vc:
+                in_vc += 1
+
+            if vc and not mp:
+                issues += 1
+            elif not vc and mp:
+                issues += 1
+
+            if mp and not mp.is_paused():
+                playing += 1
+
+        message = (
+            "Status:\n```"
+            f"Servers: {servers}\n"
+            f"In VC..: {in_vc}\n"
+            f"Playing: {playing}\n"
+            f"Issues.: {issues}```"
+        )
         await ctx.reply(message)
 
     @commands.command(hidden=True)

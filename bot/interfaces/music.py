@@ -1049,6 +1049,7 @@ class MusicCog(commands.Cog):
                 mp.pause()
                 await guild.change_voice_state(channel=None)
                 continue
+            self.vc_crash_count[guild.id] = 0
             stats.update(guild.id, mp.current_song, self.get_members_listening(vc.channel))
             if mp.is_paused() or vc.is_paused():
                 if len(vc.channel.members) == 1:
