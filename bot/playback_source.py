@@ -235,17 +235,17 @@ class DirectOpusStream(BufferedOpusSource):
                     this.log.info("lost connection, attempting reconnect (StopIteration)")
                 else:
                     this.end = True
-            except av.InvalidDataError:
+            except (TimeoutError, av.InvalidDataError) as e:
                 if this.radio:
-                    this.log.info("lost connection, attempting reconnect (InvalidDataError)")
+                    this.log.info(f"lost connection, attempting reconnect {type(e).__name__}")
                 else:
                     if error_count >= 2:
-                        this.log.error("InvalidDataError: ending playback")
+                        this.log.error(f"{type(e).__name__}: ending playback")
                         this.end = True
                     else:
-                        this.log.info("InvalidDataError: attempting reconnect")
+                        this.log.info(f"{type(e).__name__}: attempting reconnect")
             except av.OSError as e:
-                # handles av.TimeoutError, av.ConnectionResetError av.BrokenPipeError and more
+                # handles av.ConnectionResetError av.BrokenPipeError and more
                 this.log.info(f"({e.strerror}) lost connection, attempting reconnect")
             except av.FileNotFoundError as e:
                 this.log.error(str(e))
