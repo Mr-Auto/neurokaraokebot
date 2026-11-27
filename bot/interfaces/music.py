@@ -1039,7 +1039,7 @@ class MusicCog(commands.Cog):
             vc = guild.voice_client
             if not mp:
                 if vc:
-                    vc.disconnect()
+                    await vc.disconnect()
                 continue
             if not vc:
                 log.warning(f"Bot has MusicPlayer but it's not in VC rn {guild.name}[{guild.id}]")
