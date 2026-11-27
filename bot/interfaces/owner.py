@@ -288,9 +288,12 @@ class OwnerCog(commands.Cog):
             else:
                 await msg.edit(content="\n".join(message))
 
-        def check_health(session: requests.Session, url: str, timeout=20):
+        def check_health(session: requests.Session, url: str, head=False):
             try:
-                response = session.get(url, timeout=timeout)
+                if head:
+                    response = session.head(url, timeout=20)
+                else:
+                    response = session.get(url, timeout=20)
                 response.raise_for_status()
             except Exception:
                 return "failed"
@@ -311,11 +314,11 @@ class OwnerCog(commands.Cog):
             await update_message()
             await asyncio.sleep(0.5)
             url = "https://images.neurokaraoke.com/WxURxyML82UkE7gY-PiBKw/031c86f6-e113-405a-ae5b-3ada9bb7b900/quality=95"
-            neurokaraoke_images, _ = await asyncio.to_thread(check_health, session, url)
+            neurokaraoke_images, _ = await asyncio.to_thread(check_health, session, url, True)
             await update_message()
             await asyncio.sleep(0.5)
             url = "https://storage.neurokaraoke.com/image/icon/evil_icon.webp"
-            neurokaraoke_storage, _ = await asyncio.to_thread(check_health, session, url)
+            neurokaraoke_storage, _ = await asyncio.to_thread(check_health, session, url, True)
             await update_message()
             await asyncio.sleep(0.5)
             radio21, resp = await asyncio.to_thread(check_health, session, RADIO21.SONGDATA)
